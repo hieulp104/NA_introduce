@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDNVML5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#29251d">
@@ -3639,6 +3645,9 @@
           });
           const result = await response.json();
           if (!result.ok) throw new Error(result.error || "rejected");
+          /* Báo cho Google Analytics là có thêm 1 khách để lại liên hệ.
+             Không gửi tên hay số điện thoại lên Google. */
+          window.gtag?.("event", "generate_lead", { form_name: "nhan_bao_gia", service: lead.service });
           showDone(lead);
           contactForm.reset();
         } catch (err) {

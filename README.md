@@ -24,6 +24,7 @@ npx serve .
 - **Sổ dự án:** các `<article class="pg">` trong `#sbkSource`. Mỗi cặp trái/phải là một trang đôi. Khi có ảnh chụp màn hình thật, thay `<svg class="sketch">` ở trang phải bằng `<img>`.
 - **Bảng giá:** section `#bang-gia`.
 - **Form liên hệ:** hằng số `FORM_ENDPOINT` trong script, dán URL Web App của Apps Script vào đó.
+- **Google Analytics:** thẻ Google `GTM-NDNVML5P` nằm đầu `<head>`. Khi form gửi thành công, trang bắn sự kiện `generate_lead` (chỉ kèm loại dịch vụ, không gửi tên hay số điện thoại).
 
 ## Giấy phép
 
