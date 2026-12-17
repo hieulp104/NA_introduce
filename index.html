@@ -3579,6 +3579,18 @@
         'Gọi <a href="tel:0352472151">0352 472 151</a> hoặc ' +
         '<a href="https://zalo.me/0352472151" target="_blank" rel="noopener">nhắn Zalo</a> để chúng tôi hỗ trợ ngay.';
 
+      /* Đếm lượt bấm gọi và nhắn Zalo trong Google Analytics, ở mọi chỗ trên trang:
+         panel dịch vụ, sổ dự án, mục liên hệ, cả link trong thông báo lỗi của form.
+         link_location cho biết khách bấm ở đâu: detailPanel (panel dịch vụ), san-pham (sổ dự án),
+         formError (thông báo lỗi form) hoặc lien-he (mục liên hệ). */
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="tel:"], a[href*="zalo.me/"]');
+        if (!link) return;
+        const name = link.protocol === "tel:" ? "click_call" : "click_zalo";
+        const area = link.closest("#detailPanel, #formError, #san-pham, #lien-he");
+        window.gtag?.("event", name, { link_location: area ? area.id : "khac" });
+      });
+
       function readLead() {
         const f = contactForm.elements;
         return {
