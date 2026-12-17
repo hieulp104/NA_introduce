@@ -16,6 +16,7 @@ npx serve .
 | `assets/cover-*.jpg` | Ảnh bìa 3 cuốn sách ở hero |
 | `assets/motion-*.mp4` | Video chuyển động trên bìa |
 | `THREEUI-LICENSE.txt` | Giấy phép MIT của ThreeUI |
+| `robots.txt`, `sitemap.xml` | Cho Google biết trang nào cần index. Sửa nội dung trang thì đổi `<lastmod>` trong `sitemap.xml` thành ngày sửa |
 | `apps-script/` | Script Google nhận form liên hệ, gửi về Gmail. Cài theo `apps-script/HUONG-DAN.md` |
 
 ## Sửa nội dung thường gặp

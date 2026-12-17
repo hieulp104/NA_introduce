@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naweb.io.vn/sitemap.xml
